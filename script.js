@@ -1,5 +1,4 @@
-const apiKey = "7ba8837f8b494362a85bb8faffafd1fa";
-// DOM elements
+
 const newsForm = document.getElementById("newsForm");
 const queryInput = document.getElementById("query");
 const categoryTabs = document.querySelectorAll(".category-tab");
@@ -55,16 +54,12 @@ function renderCards(articles) {
 }
 
 async function fetchNews({ category = "", query = "", page = 1 } = {}) {
-  let url = "";
-  if (query) {
-    url = `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}${
-      category ? `&category=${category}` : ""
-    }&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${apiKey}`;
-  } else if (category) {
-    url = `https://newsapi.org/v2/top-headlines?country=us&category=${category}&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${apiKey}`;
-  } else {
-    url = `https://newsapi.org/v2/top-headlines?country=us&pageSize=${PAGE_SIZE}&page=${page}&apiKey=${apiKey}`;
-  }
+  let url = `/api/news?${new URLSearchParams({
+    category,
+    query,
+    page
+  }).toString()}`;
+
   newsCards.innerHTML =
     '<div class="col-span-full text-center text-gray-500">Loading...</div>';
   try {
@@ -77,6 +72,7 @@ async function fetchNews({ category = "", query = "", page = 1 } = {}) {
       '<div class="col-span-full text-center text-red-500">Error fetching news.</div>';
   }
 }
+
 
 // Category tab click
 categoryTabs.forEach((tab) => {
